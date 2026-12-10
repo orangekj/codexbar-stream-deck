@@ -1,0 +1,44 @@
+{
+  "Actions": [
+    {
+      "Controllers": [
+        "Keypad"
+      ],
+      "Icon": "assets/action",
+      "Name": "Weekly Limits",
+      "PropertyInspectorPath": "inspector.html",
+      "States": [
+        {
+          "Image": "assets/default",
+          "ShowTitle": false
+        }
+      ],
+      "SupportedInMultiActions": false,
+      "Tooltip": "Rotate through CodexBar's weekly limits.",
+      "UUID": "com.kj.codexbar-weekly.display",
+      "UserTitleEnabled": false
+    }
+  ],
+  "Author": "KJ",
+  "Category": "CodexBar Weekly",
+  "CategoryIcon": "assets/action",
+  "CodePath": "bin/plugin.cjs",
+  "Description": "Shows weekly usage from the locally running CodexBar.",
+  "Icon": "assets/plugin",
+  "Name": "CodexBar Weekly",
+  "Nodejs": {
+    "Version": "24"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "13"
+    }
+  ],
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "UUID": "com.kj.codexbar-weekly",
+  "Version": "1.0.0.0"
+}

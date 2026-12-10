@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">
+  <rect width="144" height="144" rx="16" fill="#10151e"/>
+  <text x="72" y="55" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#d5dde9">CODEXBAR</text>
+  <text x="72" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" fill="#ffffff">WEEKLY</text>
+  <text x="72" y="118" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#75b8ff">LOADING</text>
+</svg>

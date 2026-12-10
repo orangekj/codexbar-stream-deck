@@ -1,0 +1,7 @@
+.DS_Store
+*.log
+dist/
+com.kj.codexbar-weekly.sdPlugin/status.json
+com.kj.codexbar-weekly.sdPlugin/logs/
+.env
+.env.*

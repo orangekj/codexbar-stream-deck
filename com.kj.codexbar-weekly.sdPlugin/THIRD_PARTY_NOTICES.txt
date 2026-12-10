@@ -1,0 +1,10 @@
+The sdpi-components.js library is distributed under the MIT license. See
+sdpi-components-LICENSE.txt. The bundle includes Lit, distributed under the
+BSD 3-Clause license; see Lit-BSD-3-Clause.txt.
+
+Provider artwork is adapted from CodexBar v0.84.0, distributed under the MIT
+license. See CodexBar-MIT.txt. The Gemini icon has been given a gradient and
+the plugin icon was resized from a CodexBar asset.
+
+Product names and logos identify their respective products and remain the
+trademarks of their owners. This plugin is independent and unaffiliated.
