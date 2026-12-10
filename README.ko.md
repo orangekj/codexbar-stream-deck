@@ -4,6 +4,9 @@
 
 [English README](README.md)
 
+> [!IMPORTANT]
+> Stream Deck 플러그인 설치만으로는 동작하지 않습니다. CodexBar를 실행하고 기존 설정 파일에서 `shareUsageWithCLI`를 `true`로 한 번 설정해야 합니다. 이미 켜져 있다면 다시 설정할 필요는 없습니다. [설치 방법](#설치)을 확인하세요.
+
 ![예시 수치로 만든 CodexBar Weekly 소개 이미지](docs/images/01-overview.png)
 
 ## 기능

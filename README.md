@@ -4,6 +4,9 @@ An unofficial macOS Stream Deck plugin that shows **weekly remaining usage** fro
 
 [한국어 설명](README.ko.md)
 
+> [!IMPORTANT]
+> Installing the Stream Deck plugin alone is not enough. CodexBar must be running, and local usage sharing must be enabled once by setting `shareUsageWithCLI` to `true` in your existing CodexBar configuration. If it is already enabled, you do not need to set it again. See [Install](#install).
+
 ![Overview of CodexBar Weekly with example usage](docs/images/01-overview.png)
 
 ## What it does
