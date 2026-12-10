@@ -2,7 +2,7 @@
 
 [CodexBar](https://github.com/steipete/CodexBar)의 **주간 잔여 사용량**을 Stream Deck 버튼 하나에서 자동으로 순환 표시하는 비공식 macOS 플러그인입니다.
 
-[English README](README.md)
+[English](README.md) · 한국어 · [日本語](README.ja.md)
 
 > [!IMPORTANT]
 > Stream Deck 플러그인 설치만으로는 동작하지 않습니다. CodexBar를 실행하고 기존 설정 파일에서 `shareUsageWithCLI`를 `true`로 한 번 설정해야 합니다. 이미 켜져 있다면 다시 설정할 필요는 없습니다. [설치 방법](#설치)을 확인하세요.
@@ -32,9 +32,9 @@
 
 1. [Releases](https://github.com/orangekj/codexbar-stream-deck/releases/latest)에서 `.streamDeckPlugin` 파일을 받아 열어 설치합니다.
 2. CodexBar의 기존 설정 파일을 엽니다. 보통 `~/.codexbar/config.json` 또는 `~/.config/codexbar/config.json`에 있습니다. 사용자 지정 경로는 [CodexBar 안내](https://github.com/steipete/CodexBar/blob/main/docs/cli.md#configuration)를 참고하세요.
-3. 설정 파일의 최상위 `shareUsageWithCLI` 값을 `true`로 설정합니다. **기존 파일의 다른 내용은 유지하세요.** 설정과 인증정보가 들어 있을 수 있습니다. CodexBar가 갱신되면 로컬 캐시를 만듭니다.
+3. 기존 JSON 파일의 최상위에 `shareUsageWithCLI` 항목을 추가하거나 값을 `true`로 설정합니다. **기존 파일의 다른 내용은 유지하세요.** 설정과 인증정보가 들어 있을 수 있습니다. CodexBar가 갱신되면 로컬 캐시를 만듭니다.
 4. Stream Deck에서 **CodexBar Weekly → Weekly Limits**를 빈 버튼에 추가합니다.
-5. 버튼을 선택한 뒤 회전 간격에 2~300 사이의 정수를 입력하고 Enter를 누릅니다.
+5. 버튼을 선택한 뒤 회전 간격에 2~300 사이의 정수를 입력하고 Enter를 누릅니다. 공개 버전의 설정 화면은 영어로 표시됩니다.
 
 ![회전 간격 설정을 설명하는 이미지](docs/images/03-settings.png)
 

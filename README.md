@@ -2,7 +2,7 @@
 
 An unofficial macOS Stream Deck plugin that shows **weekly remaining usage** from [CodexBar](https://github.com/steipete/CodexBar). One key automatically rotates through available provider limits, using the provider logo and a percentage.
 
-[한국어 설명](README.ko.md)
+English · [한국어](README.ko.md) · [日本語](README.ja.md)
 
 > [!IMPORTANT]
 > Installing the Stream Deck plugin alone is not enough. CodexBar must be running, and local usage sharing must be enabled once by setting `shareUsageWithCLI` to `true` in your existing CodexBar configuration. If it is already enabled, you do not need to set it again. See [Install](#install).
@@ -32,7 +32,7 @@ The key images above are rendered using the plugin's own display code with **fic
 
 1. Download the `.streamDeckPlugin` file from [Releases](https://github.com/orangekj/codexbar-stream-deck/releases/latest) and open it to install the plugin in Stream Deck.
 2. Open CodexBar's existing configuration file. Depending on your installation, it is usually `~/.codexbar/config.json` or `~/.config/codexbar/config.json`; see the [CodexBar configuration guide](https://github.com/steipete/CodexBar/blob/main/docs/cli.md#configuration) if you use a custom path.
-3. Set the top-level `shareUsageWithCLI` field to `true`. **Keep the rest of the existing file intact**: it may contain settings and credentials. CodexBar writes its local cache after it refreshes.
+3. Add or set the top-level `shareUsageWithCLI` field to `true` in the existing JSON object. **Keep the rest of the file intact**: it may contain settings and credentials. CodexBar writes its local cache after it refreshes.
 4. In Stream Deck, add **CodexBar Weekly → Weekly Limits** to a key.
 5. Select the key in the Stream Deck app to change the rotation interval. Enter a whole number between 2 and 300 and press Enter.
 
