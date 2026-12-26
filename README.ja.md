@@ -4,8 +4,9 @@
 
 [English](README.md) · [한국어](README.ko.md) · 日本語
 
-> [!IMPORTANT]
-> Stream Deckプラグインをインストールするだけでは動作しません。CodexBarを起動し、既存の設定ファイルで `shareUsageWithCLI` を一度 `true` にする必要があります。すでに有効な場合は再設定不要です。[インストール方法](#インストール)をご確認ください。
+Weekly Limits の **Data source** で選択します。初期値は **Local only** です。**Auto** はサービスごとに最新の値を選び、**Preferred Mac** は指定した Mac を優先します。値がない場合やリセット後はローカルの値を使います。**Selected Mac only** はローカルキャッシュ不要です。両方の CodexBar で iCloud 使用量スナップショットの同期を有効にし、一覧から Mac を選びます。新しい Mac の同期後は設定を開き直してください。複数アカウントでは最新の有効な値を使い、20分を超えた値にはオレンジの点が付きます。
+
+同期モードはアカウント情報を含む可能性のある CodexBar の内部同期ファイルを読みます。端末名と ID で Mac を識別し、選択した ID を Stream Deck に保存します。内部形式は変更される場合があります。認証情報の共有は不要です。
 
 ![サンプル値を使用したCodexBar Weeklyの紹介画像](docs/images/01-overview.png)
 
@@ -31,8 +32,8 @@
 ## インストール
 
 1. [Releases](https://github.com/orangekj/codexbar-stream-deck/releases/latest)から `.streamDeckPlugin` ファイルをダウンロードして開き、Stream Deckにインストールします。
-2. CodexBarの既存の設定ファイルを開きます。通常は `~/.codexbar/config.json` または `~/.config/codexbar/config.json` です。独自の場所を使用している場合は[CodexBarの設定ガイド](https://github.com/steipete/CodexBar/blob/main/docs/cli.md#configuration)をご覧ください。
-3. 既存のJSONファイルのトップレベルに `shareUsageWithCLI` を追加するか、その値を `true` に設定します。設定や認証情報が含まれる場合があるため、**ファイルの他の内容は残してください**。CodexBarの更新後にローカルキャッシュが作成されます。
+2. ローカルの値を使う場合のみ — CodexBarの既存の設定ファイルを開きます。通常は `~/.codexbar/config.json` または `~/.config/codexbar/config.json` です。独自の場所を使用している場合は[CodexBarの設定ガイド](https://github.com/steipete/CodexBar/blob/main/docs/cli.md#configuration)をご覧ください。
+3. ローカルの値を使う場合のみ — 既存のJSONファイルのトップレベルに `shareUsageWithCLI` を追加するか、その値を `true` に設定します。設定や認証情報が含まれる場合があるため、**ファイルの他の内容は残してください**。CodexBarの更新後にローカルキャッシュが作成されます。
 4. Stream Deckで **CodexBar Weekly → Weekly Limits** を空いているキーに追加します。
 5. キーを選択し、切り替え間隔に2～300の整数を入力してEnterを押します。公開版の設定画面は英語で表示されます。
 
@@ -42,7 +43,8 @@
 
 ## データとプライバシー
 
-プラグインは同じMac上の `~/Library/Application Support/CodexBar/CLIUsageCache/usage.json` を読み取り、画像をStream Deckへ送ります。CodexBarの設定ファイル、Cookie、APIキー、アカウント識別子は読み取らず、使用量を外部サーバーへ送信しません。CodexBar自体は、サービスの使用量を取得するためにネットワークを使用する場合があります。
+ローカルデータの場所 `~/Library/Application Support/CodexBar/CLIUsageCache/usage.json`
+
 
 キャッシュには認証情報ではなく、使用枠と更新時刻が保存されます。CodexBarのキャッシュ規則により、すべてのアカウントやサービスが含まれるとは限りません。詳しくは[CodexBarのキャッシュの説明](https://github.com/steipete/CodexBar/blob/main/docs/cli.md#ssh-sessions-macos)をご覧ください。
 

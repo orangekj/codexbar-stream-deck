@@ -14,12 +14,12 @@ test('loads, validates, and saves the rotation interval without losing other set
   const error = {hidden:true};
   const sent = [];
   let subscription;
-  const client = {
+  const client = {sendToPropertyInspector:{subscribe(){}},
     didReceiveSettings: {subscribe: fn => {subscription = fn;}},
     getSettings: () => Promise.resolve({settings:{rotationSeconds:10, anotherSetting:'keep'}}),
     setSettings: value => sent.push(value),
   };
-  vm.runInNewContext(script, {document:{getElementById:id => id === 'seconds' ? input : error}, SDPIComponents:{streamDeckClient:client}, Number});
+  vm.runInNewContext(script, {document:{getElementById:id => id === 'seconds' ? input : id==='error'?error:{addEventListener(){}}}, SDPIComponents:{streamDeckClient:client}, Number});
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(input.value, 10);
   input.value = '6';

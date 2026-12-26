@@ -4,8 +4,9 @@ An unofficial macOS Stream Deck plugin that shows **weekly remaining usage** fro
 
 English · [한국어](README.ko.md) · [日本語](README.ja.md)
 
-> [!IMPORTANT]
-> Installing the Stream Deck plugin alone is not enough. CodexBar must be running, and local usage sharing must be enabled once by setting `shareUsageWithCLI` to `true` in your existing CodexBar configuration. If it is already enabled, you do not need to set it again. See [Install](#install).
+Choose **Data source** on the Weekly Limits key. **Local only** is the default. **Auto** takes the newest reading per provider across Macs. **Preferred Mac** uses the chosen Mac first, then local data for missing or reset windows. **Selected Mac only** needs no local CLI cache. Enable iCloud usage snapshot sync in CodexBar on both Macs and choose a Mac from the list. Reopen the inspector after a new Mac syncs. With multiple accounts the latest eligible reading wins per provider. An orange dot marks readings older than 20 minutes, even when preferred.
+
+Sync modes read CodexBar’s private local sync file (`com.steipete.codexbar/sync/engine-state.json` under Application Support). It may contain account metadata. The plugin uses device names and IDs for selection and usage windows for display. Stream Deck saves the selected device ID. The file format may change with CodexBar updates. No direct cloud requests or credential sharing are required.
 
 ![Overview of CodexBar Weekly with example usage](docs/images/01-overview.png)
 
@@ -31,8 +32,8 @@ The key images above are rendered using the plugin's own display code with **fic
 ## Install
 
 1. Download the `.streamDeckPlugin` file from [Releases](https://github.com/orangekj/codexbar-stream-deck/releases/latest) and open it to install the plugin in Stream Deck.
-2. Open CodexBar's existing configuration file. Depending on your installation, it is usually `~/.codexbar/config.json` or `~/.config/codexbar/config.json`; see the [CodexBar configuration guide](https://github.com/steipete/CodexBar/blob/main/docs/cli.md#configuration) if you use a custom path.
-3. Add or set the top-level `shareUsageWithCLI` field to `true` in the existing JSON object. **Keep the rest of the file intact**: it may contain settings and credentials. CodexBar writes its local cache after it refreshes.
+2. For local readings only — Open CodexBar's existing configuration file. Depending on your installation, it is usually `~/.codexbar/config.json` or `~/.config/codexbar/config.json`; see the [CodexBar configuration guide](https://github.com/steipete/CodexBar/blob/main/docs/cli.md#configuration) if you use a custom path.
+3. For local readings only — Add or set the top-level `shareUsageWithCLI` field to `true` in the existing JSON object. **Keep the rest of the file intact**: it may contain settings and credentials. CodexBar writes its local cache after it refreshes.
 4. In Stream Deck, add **CodexBar Weekly → Weekly Limits** to a key.
 5. Select the key in the Stream Deck app to change the rotation interval. Enter a whole number between 2 and 300 and press Enter.
 
@@ -42,7 +43,8 @@ If the key shows a dash, check that CodexBar is running, local cache sharing is 
 
 ## Data and privacy
 
-The plugin reads `~/Library/Application Support/CodexBar/CLIUsageCache/usage.json` on the same Mac and sends an image to Stream Deck. It does not read your CodexBar configuration, cookies, API keys, or account identifiers, and does not send usage data to a server. CodexBar itself may use the network to fetch provider data.
+Local readings come from `~/Library/Application Support/CodexBar/CLIUsageCache/usage.json`
+
 
 The opt-in cache is created by CodexBar and contains rate windows and update times rather than credentials. It does not necessarily include every account or provider; availability depends on CodexBar's cache rules. See the [CodexBar CLI cache documentation](https://github.com/steipete/CodexBar/blob/main/docs/cli.md#ssh-sessions-macos).
 

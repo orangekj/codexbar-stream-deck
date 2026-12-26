@@ -4,8 +4,9 @@
 
 [English](README.md) · 한국어 · [日本語](README.ja.md)
 
-> [!IMPORTANT]
-> Stream Deck 플러그인 설치만으로는 동작하지 않습니다. CodexBar를 실행하고 기존 설정 파일에서 `shareUsageWithCLI`를 `true`로 한 번 설정해야 합니다. 이미 켜져 있다면 다시 설정할 필요는 없습니다. [설치 방법](#설치)을 확인하세요.
+Weekly Limits의 **Data source**에서 선택하세요. 기본값은 **Local only**입니다. **Auto**는 서비스별로 가장 최근 값을, **Preferred Mac**은 지정한 Mac의 값을 우선합니다. 지정한 값이 없거나 초기화 시각이 지났으면 로컬 값을 사용합니다. **Selected Mac only**는 로컬 캐시 없이도 됩니다. 양쪽 CodexBar에서 iCloud 사용량 스냅샷 동기화를 켜고 목록에서 Mac을 선택하세요. 새 Mac이 동기화되면 설정을 다시 여세요. 여러 계정 중 서비스별 최신 유효 값을 사용하며 20분이 지나면 주황색 점이 표시됩니다.
+
+동기화 모드는 계정 정보가 포함될 수 있는 CodexBar 내부 동기화 파일을 읽습니다. 기기 이름과 ID로 Mac을 구분하며 선택한 ID는 Stream Deck 설정에 저장합니다. 내부 형식은 변경될 수 있습니다. 인증정보 공유는 필요 없습니다.
 
 ![예시 수치로 만든 CodexBar Weekly 소개 이미지](docs/images/01-overview.png)
 
@@ -31,8 +32,8 @@
 ## 설치
 
 1. [Releases](https://github.com/orangekj/codexbar-stream-deck/releases/latest)에서 `.streamDeckPlugin` 파일을 받아 열어 설치합니다.
-2. CodexBar의 기존 설정 파일을 엽니다. 보통 `~/.codexbar/config.json` 또는 `~/.config/codexbar/config.json`에 있습니다. 사용자 지정 경로는 [CodexBar 안내](https://github.com/steipete/CodexBar/blob/main/docs/cli.md#configuration)를 참고하세요.
-3. 기존 JSON 파일의 최상위에 `shareUsageWithCLI` 항목을 추가하거나 값을 `true`로 설정합니다. **기존 파일의 다른 내용은 유지하세요.** 설정과 인증정보가 들어 있을 수 있습니다. CodexBar가 갱신되면 로컬 캐시를 만듭니다.
+2. 로컬 값을 사용할 때만 — CodexBar의 기존 설정 파일을 엽니다. 보통 `~/.codexbar/config.json` 또는 `~/.config/codexbar/config.json`에 있습니다. 사용자 지정 경로는 [CodexBar 안내](https://github.com/steipete/CodexBar/blob/main/docs/cli.md#configuration)를 참고하세요.
+3. 로컬 값을 사용할 때만 — 기존 JSON 파일의 최상위에 `shareUsageWithCLI` 항목을 추가하거나 값을 `true`로 설정합니다. **기존 파일의 다른 내용은 유지하세요.** 설정과 인증정보가 들어 있을 수 있습니다. CodexBar가 갱신되면 로컬 캐시를 만듭니다.
 4. Stream Deck에서 **CodexBar Weekly → Weekly Limits**를 빈 버튼에 추가합니다.
 5. 버튼을 선택한 뒤 회전 간격에 2~300 사이의 정수를 입력하고 Enter를 누릅니다. 공개 버전의 설정 화면은 영어로 표시됩니다.
 
@@ -42,7 +43,8 @@
 
 ## 데이터와 개인정보
 
-플러그인은 같은 Mac에 있는 `~/Library/Application Support/CodexBar/CLIUsageCache/usage.json`을 읽고 이미지를 Stream Deck에 전달합니다. CodexBar 설정 파일, 쿠키, API 키, 계정 식별자는 읽지 않으며, 사용량을 외부 서버에 보내지 않습니다. CodexBar 자체는 서비스의 사용량을 가져오기 위해 네트워크를 사용할 수 있습니다.
+로컬 데이터 경로 `~/Library/Application Support/CodexBar/CLIUsageCache/usage.json`
+
 
 캐시에는 인증정보 대신 한도와 갱신 시각이 담깁니다. CodexBar의 캐시 규칙에 따라 모든 계정이나 서비스가 포함되지는 않을 수 있습니다. 자세한 내용은 [CodexBar 캐시 안내](https://github.com/steipete/CodexBar/blob/main/docs/cli.md#ssh-sessions-macos)를 참고하세요.
 

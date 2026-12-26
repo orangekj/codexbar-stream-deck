@@ -3,12 +3,13 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
-const {snapshotFromCache, weeklyRows, activeRow, rotationSeconds, renderSvg} = require('./reader.cjs');
+const {activeRow, rotationSeconds, renderSvg} = require('./reader.cjs');
 
 const ACTION = 'com.kj.codexbar-weekly.display';
 const root = path.resolve(__dirname, '..');
 const home = os.homedir();
-const snapshots = [path.join(home, 'Library/Application Support/CodexBar/CLIUsageCache/usage.json')];
+const {sources,devices,selectRows}=require('./sources.cjs');
+const cache=sources(home);
 const logos = {};
 for (const name of ['codex', 'claude', 'cursor', 'gemini', 'antigravity']) {
   try { logos[name] = fs.readFileSync(path.join(root, 'assets', `${name}.svg`), 'utf8'); } catch { /* fallback below */ }
@@ -21,15 +22,6 @@ function logoName(item) {
   if (item.provider === 'antigravity' && item.label.includes('GEMINI')) return 'gemini';
   if (item.provider === 'antigravity' && item.label.includes('CLAUDE')) return 'claude';
   return Object.hasOwn(logos, item.provider) ? item.provider : 'codex';
-}
-
-function readSnapshot() {
-  const errors = [];
-  for (const file of snapshots) {
-    try { return {data: JSON.parse(fs.readFileSync(file, 'utf8')), errors}; }
-    catch (error) { errors.push(error.code || error.name); }
-  }
-  return {data: null, errors};
 }
 
 const args = process.argv.slice(2);
@@ -50,9 +42,10 @@ function send(frame) {
 function refresh() {
   if (!contexts.size) return;
   const now = Date.now();
-  const source = readSnapshot();
-  const rows = weeklyRows(snapshotFromCache(source.data), now);
   for (const [context, state] of contexts) {
+    const settings=state.settings;
+    const rows=selectRows(settings.source==='synced'?null:cache.local(),
+      settings.source && settings.source!=='local'?cache.sync():null,settings,now);
     const item = activeRow(rows, now, state.seconds * 1000);
     const svg = renderSvg(item, logos[logoName(item)]);
     const image = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
@@ -67,12 +60,16 @@ socket.addEventListener('message', event => {
   let data;
   try { data = JSON.parse(String(event.data)); } catch { return; }
   if (data.action !== ACTION) return;
+  if(data.event==='sendToPlugin' && data.payload?.request==='devices'){
+    send({event:'sendToPropertyInspector',action:ACTION,context:data.context,payload:{devices:devices(cache.sync())}});
+  }
   if (data.event === 'willAppear') {
-    contexts.set(data.context, {previous: null, seconds: rotationSeconds(data.payload?.settings?.rotationSeconds)});
+    contexts.set(data.context, {previous: null, settings:data.payload?.settings||{}, seconds: rotationSeconds(data.payload?.settings?.rotationSeconds)});
     refresh();
     if (!timer) timer = setInterval(refresh, 1000);
   } else if (data.event === 'didReceiveSettings' && contexts.has(data.context)) {
     const state = contexts.get(data.context);
+    state.settings=data.payload?.settings||{};
     state.seconds = rotationSeconds(data.payload?.settings?.rotationSeconds);
     state.previous = null;
     refresh();
